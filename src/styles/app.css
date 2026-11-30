@@ -4566,7 +4566,7 @@ h3,
 }
 
 .nav-pill-group {
-  background: rgba(11, 20, 33, 0.72);
+  background: rgba(11, 20, 33, 0.78);
   backdrop-filter: blur(18px) saturate(145%);
   -webkit-backdrop-filter: blur(18px) saturate(145%);
   border: 1px solid rgba(56, 189, 248, 0.16);
@@ -4575,68 +4575,61 @@ h3,
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
+.modal-panel {
+  background: linear-gradient(180deg, rgba(14, 24, 41, 0.94) 0%, rgba(9, 16, 28, 0.98) 100%);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border-color: rgba(56, 189, 248, 0.2);
+  box-shadow:
+    0 24px 56px rgba(2, 6, 16, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
 .surface-card,
 .progress-card,
 .tt-summary-card,
-.provider-card,
-.modal-panel {
-  background: linear-gradient(180deg, rgba(14, 24, 41, 0.82) 0%, rgba(9, 16, 28, 0.9) 100%);
-  backdrop-filter: blur(14px) saturate(135%);
-  -webkit-backdrop-filter: blur(14px) saturate(135%);
-  border-color: rgba(56, 189, 248, 0.16);
-  box-shadow:
-    0 14px 38px rgba(2, 6, 16, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+.provider-card {
+  border-color: var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .hero-card {
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border-color: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.2);
   box-shadow:
-    0 20px 52px rgba(2, 8, 22, 0.56),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
-}
-
-.onboarding-card {
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
+    0 18px 44px rgba(2, 8, 22, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .nav-pill.is-active {
-  box-shadow:
-    0 0 18px rgba(0, 212, 245, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .btn-primary {
   box-shadow:
-    0 6px 20px rgba(33, 150, 255, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 4px 14px rgba(33, 150, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .btn-primary:hover {
   transform: translateY(-1px);
   box-shadow:
-    0 10px 26px rgba(0, 212, 245, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    0 8px 20px rgba(0, 212, 245, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .surface-card,
 .progress-card,
 .tt-summary-card {
   transition:
-    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.22s ease,
-    box-shadow 0.22s ease;
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease;
 }
 
 .provider-card:hover,
 .lecture-row:hover,
 .tt-lecture-row:hover,
 .lec-row:hover {
-  border-color: rgba(56, 189, 248, 0.34);
-  box-shadow: 0 10px 28px rgba(0, 12, 28, 0.42);
+  border-color: rgba(56, 189, 248, 0.32);
 }
 
 @keyframes studyosModalSpring {
@@ -4650,36 +4643,14 @@ h3,
   }
 }
 
-@keyframes studyosDotPulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.65;
-    transform: scale(1.22);
-  }
-}
-
-@keyframes studyosHorizonPulse {
-  0%,
-  100% {
-    opacity: 0.72;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 .modal-panel {
-  animation: studyosModalSpring 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: studyosModalSpring 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .tt-lecture-row,
 .lec-row,
 .subject-bar-row {
-  animation: studyosFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: studyosFadeUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .tt-lecture-row:nth-child(2),
@@ -4700,23 +4671,11 @@ h3,
   animation-delay: 0.12s;
 }
 
-.tt-mode-badge-dot,
-.notif-dot {
-  animation: studyosDotPulse 2.4s ease-in-out infinite;
-}
-
-.hero-card::after {
-  animation: studyosHorizonPulse 5s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .modal-panel,
   .tt-lecture-row,
   .lec-row,
-  .subject-bar-row,
-  .tt-mode-badge-dot,
-  .notif-dot,
-  .hero-card::after {
+  .subject-bar-row {
     animation: none !important;
   }
 
@@ -4737,6 +4696,19 @@ h3,
 .tt-selected-date {
   font-family: var(--font-display);
   font-variation-settings: 'SOFT' 50, 'WONK' 1;
+}
+
+.hero-name {
+  letter-spacing: -0.02em;
+}
+
+.area-lectures > .panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.area-lectures .empty-box {
+  margin: auto 0;
 }
 
 .greeting-content-row {
@@ -4767,11 +4739,13 @@ h3,
 }
 
 .hero-analog-clock {
-  width: 152px;
-  height: 152px;
+  width: 136px;
+  height: 136px;
+  padding: 4px;
   border-radius: 50%;
-  filter: drop-shadow(0 0 22px rgba(19, 225, 255, 0.22));
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  background: rgba(4, 11, 21, 0.78);
+  filter: drop-shadow(0 8px 20px rgba(2, 8, 22, 0.55));
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-analog-clock:hover {
@@ -4787,27 +4761,15 @@ h3,
 .hero-digital-clock {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(6, 16, 33, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(19, 225, 255, 0.26);
+  background: rgba(6, 16, 33, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.24);
   color: var(--text-primary);
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.03em;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-}
-
-.hero-digital-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #13e1ff;
-  box-shadow: 0 0 8px rgba(19, 225, 255, 0.85);
-  animation: studyosDotPulse 2s ease-in-out infinite;
 }
 
 @media (max-width: 720px) {
@@ -4823,7 +4785,7 @@ h3,
   }
 
   .hero-analog-clock {
-    width: 104px;
-    height: 104px;
+    width: 96px;
+    height: 96px;
   }
 }

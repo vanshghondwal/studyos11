@@ -202,7 +202,6 @@ export const LiveClockWidget: React.FC = () => {
       </div>
 
       <div className="hero-digital-clock tabular" aria-hidden="true">
-        <span className="hero-digital-dot" />
         <span>{digitalTime}</span>
       </div>
     </div>
