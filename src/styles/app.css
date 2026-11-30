@@ -4750,8 +4750,8 @@ h3,
 }
 
 .hero-analog-clock {
-  width: 196px;
-  height: 196px;
+  width: 232px;
+  height: 232px;
   padding: 5px;
   border-radius: 50%;
   background: rgba(4, 11, 21, 0.78);
@@ -4776,13 +4776,13 @@ h3,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 18px;
+  padding: 10px 24px;
   border-radius: 999px;
   background: rgba(6, 16, 33, 0.9);
   border: 1px solid rgba(56, 189, 248, 0.24);
   color: var(--text-primary);
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 21px;
+  font-weight: 700;
   letter-spacing: 0.03em;
   transition:
     transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
@@ -4803,7 +4803,7 @@ h3,
   }
 
   .hero-analog-clock {
-    width: 128px;
-    height: 128px;
+    width: 152px;
+    height: 152px;
   }
 }
