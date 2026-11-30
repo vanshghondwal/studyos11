@@ -42,6 +42,26 @@ function getIstClockParts(now: Date): IstClockParts {
   };
 }
 
+export const DigitalClockPill: React.FC = () => {
+  const [now, setNow] = useState<Date>(() => new Date());
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setNow(new Date());
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const { hours12, minutes, seconds, period } = getIstClockParts(now);
+  const digitalTime = `${hours12}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')} ${period}`;
+
+  return (
+    <div className="hero-digital-clock tabular" aria-label={`Current time ${digitalTime}`}>
+      <span>{digitalTime}</span>
+    </div>
+  );
+};
+
 export const LiveClockWidget: React.FC = () => {
   const [now, setNow] = useState<Date>(() => new Date());
 
@@ -61,7 +81,7 @@ export const LiveClockWidget: React.FC = () => {
   const digitalTime = `${hours12}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')} ${period}`;
 
   return (
-    <div className="hero-clock-wrap" aria-label={`Current time ${digitalTime}`}>
+    <div className="hero-clock-wrap" aria-label={`Analog clock ${digitalTime}`}>
       <div className="hero-analog-clock">
         <svg viewBox="0 0 180 180" className="hero-clock-svg" aria-hidden="true">
           <defs>
@@ -199,10 +219,6 @@ export const LiveClockWidget: React.FC = () => {
           <circle cx="90" cy="90" r="4.8" fill="#FF6B4A" />
           <circle cx="90" cy="90" r="2" fill="#040D1E" />
         </svg>
-      </div>
-
-      <div className="hero-digital-clock tabular" aria-hidden="true">
-        <span>{digitalTime}</span>
       </div>
     </div>
   );

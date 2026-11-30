@@ -4725,22 +4725,27 @@ h3,
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 24px;
+  gap: 18px;
   min-width: 0;
   flex: 1;
+}
+
+.greeting-clock-row {
+  display: flex;
+  align-items: center;
 }
 
 .hero-clock-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
   flex-shrink: 0;
 }
 
 .hero-analog-clock {
-  width: 184px;
-  height: 184px;
+  width: 224px;
+  height: 224px;
   padding: 5px;
   border-radius: 50%;
   background: rgba(4, 11, 21, 0.78);
@@ -4762,12 +4767,12 @@ h3,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 999px;
   background: rgba(6, 16, 33, 0.9);
   border: 1px solid rgba(56, 189, 248, 0.24);
   color: var(--text-primary);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.03em;
 }
@@ -4778,14 +4783,8 @@ h3,
     align-items: flex-start;
   }
 
-  .hero-clock-wrap {
-    flex-direction: row;
-    align-items: center;
-    gap: 14px;
-  }
-
   .hero-analog-clock {
-    width: 124px;
-    height: 124px;
+    width: 148px;
+    height: 148px;
   }
 }

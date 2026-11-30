@@ -1,7 +1,7 @@
 import React from 'react';
 import { formatDisplayDate, getGreetingPeriod } from '../lib/date';
 import { CalendarIcon, ChevronRightIcon, EditIcon, GraduationCapIcon } from './Icons';
-import { LiveClockWidget } from './LiveClockWidget';
+import { DigitalClockPill, LiveClockWidget } from './LiveClockWidget';
 
 interface GreetingPanelProps {
   name: string;
@@ -147,6 +147,10 @@ export const GreetingPanel: React.FC<GreetingPanelProps> = ({
               <EditIcon size={15} />
               <span>Edit Timetable</span>
             </button>
+          </div>
+
+          <div className="greeting-clock-row">
+            <DigitalClockPill />
           </div>
         </div>
 
