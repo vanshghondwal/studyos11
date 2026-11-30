@@ -28,8 +28,9 @@ function studyosOfflinePwaPlugin(): Plugin {
       walk(distPath);
 
       const cacheVersion = `studyos-cache-${Date.now()}`;
+      const uniqueAssets = Array.from(new Set(assets));
       const swCode = `const CACHE_NAME = ${JSON.stringify(cacheVersion)};
-const PRECACHE_URLS = ${JSON.stringify(assets, null, 2)};
+const PRECACHE_URLS = ${JSON.stringify(uniqueAssets, null, 2)};
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -54,13 +55,15 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      caches.match('./index.html').then((cached) => cached || fetch(request).catch(() => caches.match('./index.html')))
+      caches.match('./index.html', { ignoreSearch: true }).then((cached) =>
+        cached || fetch(request).catch(() => caches.match('./index.html', { ignoreSearch: true }))
+      )
     );
     return;
   }
 
   event.respondWith(
-    caches.match(request).then((cached) => {
+    caches.match(request, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
         if (response && response.status === 200 && response.type === 'basic') {
@@ -68,7 +71,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }
         return response;
-      });
+      }).catch(() => caches.match('./index.html', { ignoreSearch: true }));
     })
   );
 });

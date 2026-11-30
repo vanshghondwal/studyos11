@@ -290,12 +290,28 @@ export const ProviderBadgeIcon: React.FC<{ provider: Pick<StudyPlatform, 'name' 
   size = 36,
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
+  const [isOnline, setIsOnline] = useState(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine : true,
+  );
   const src = provider.icon || getAutoFaviconUrl(provider.url);
 
-  // Reset error state if icon source changes
+  React.useEffect(() => {
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
+
+  // Reset error state if icon source or connectivity changes
   React.useEffect(() => {
     setImgFailed(false);
-  }, [src]);
+  }, [src, isOnline]);
+
+  const canLoadRemote = isOnline || (src ? src.startsWith('data:') : false);
 
   return (
     <span
@@ -303,7 +319,7 @@ export const ProviderBadgeIcon: React.FC<{ provider: Pick<StudyPlatform, 'name' 
       style={{ width: size, height: size }}
       aria-hidden="true"
     >
-      {src && !imgFailed ? (
+      {src && canLoadRemote && !imgFailed ? (
         <img
           src={src}
           alt=""
