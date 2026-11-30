@@ -1,6 +1,7 @@
 import React from 'react';
 import { formatDisplayDate, getGreetingPeriod } from '../lib/date';
 import { CalendarIcon, ChevronRightIcon, EditIcon, GraduationCapIcon } from './Icons';
+import { LiveClockWidget } from './LiveClockWidget';
 
 interface GreetingPanelProps {
   name: string;
@@ -89,61 +90,67 @@ export const GreetingPanel: React.FC<GreetingPanelProps> = ({
         />
       </svg>
 
-      <div className="greeting-top">
-        <p className="greeting-kicker">
-          <GraduationCapIcon size={16} className="icon-muted" />
-          <span>Class 11 · Commerce</span>
-        </p>
-        <h1 className="greeting-heading">
-          {greeting},
-          <br />
-          <span className="hero-name">{name}</span>
-        </h1>
-        <p className="greeting-subtitle">
-          Let's continue your batch and stay consistent.
-        </p>
-      </div>
+      <div className="greeting-content-row">
+        <div className="greeting-main">
+          <div className="greeting-top">
+            <p className="greeting-kicker">
+              <GraduationCapIcon size={16} className="icon-muted" />
+              <span>Class 11 · Commerce</span>
+            </p>
+            <h1 className="greeting-heading">
+              {greeting},
+              <br />
+              <span className="hero-name">{name}</span>
+            </h1>
+            <p className="greeting-subtitle">
+              Let's continue your batch and stay consistent.
+            </p>
+          </div>
 
-      <div className="greeting-actions">
-        <div className="date-pill-control">
-          <CalendarIcon size={17} className="icon-muted" />
-          <label htmlFor="dashboard-date-picker" className="sr-only">
-            Select schedule date
-          </label>
-          <input
-            id="dashboard-date-picker"
-            type="date"
-            className="date-native-input"
-            value={selectedDate}
-            onChange={(e) => {
-              if (e.target.value) onChangeDate(e.target.value);
-            }}
-            aria-label={`Selected date: ${formatDisplayDate(selectedDate)}`}
-          />
-          <span className="date-display-text tabular">
-            {formatDisplayDate(selectedDate)}
-          </span>
-          <ChevronRightIcon size={15} className="icon-muted" />
+          <div className="greeting-actions">
+            <div className="date-pill-control">
+              <CalendarIcon size={17} className="icon-muted" />
+              <label htmlFor="dashboard-date-picker" className="sr-only">
+                Select schedule date
+              </label>
+              <input
+                id="dashboard-date-picker"
+                type="date"
+                className="date-native-input"
+                value={selectedDate}
+                onChange={(e) => {
+                  if (e.target.value) onChangeDate(e.target.value);
+                }}
+                aria-label={`Selected date: ${formatDisplayDate(selectedDate)}`}
+              />
+              <span className="date-display-text tabular">
+                {formatDisplayDate(selectedDate)}
+              </span>
+              <ChevronRightIcon size={15} className="icon-muted" />
+            </div>
+
+            {!isToday && (
+              <button
+                type="button"
+                className="btn-secondary btn-pill"
+                onClick={() => onChangeDate(todayIst)}
+              >
+                Today
+              </button>
+            )}
+
+            <button
+              type="button"
+              className="btn-secondary btn-pill"
+              onClick={onEditTimetable}
+            >
+              <EditIcon size={15} />
+              <span>Edit Timetable</span>
+            </button>
+          </div>
         </div>
 
-        {!isToday && (
-          <button
-            type="button"
-            className="btn-secondary btn-pill"
-            onClick={() => onChangeDate(todayIst)}
-          >
-            Today
-          </button>
-        )}
-
-        <button
-          type="button"
-          className="btn-secondary btn-pill"
-          onClick={onEditTimetable}
-        >
-          <EditIcon size={15} />
-          <span>Edit Timetable</span>
-        </button>
+        <LiveClockWidget />
       </div>
     </section>
   );
