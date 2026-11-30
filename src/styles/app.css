@@ -26,6 +26,8 @@
   --radius-sm: 12px;
   --radius-xs: 8px;
   --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 *,
@@ -4534,6 +4536,194 @@ select:disabled {
   .ring-fg,
   .progress-fill,
   .weekly-bar-fill {
+    transition: none !important;
+  }
+}
+
+/* Premium Display Typography, Glass UI & Rich Animations */
+h1,
+h2,
+h3,
+.brand-wordmark,
+.hero-title,
+.onboarding-title,
+.page-title,
+.hero-ring-value,
+.progress-big-num,
+.ring-center-value,
+.streak-title,
+.tt-selected-date {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.hero-ring-value,
+.progress-big-num,
+.ring-center-value,
+.stat-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-pill-group {
+  background: rgba(11, 20, 33, 0.72);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  box-shadow:
+    0 8px 32px rgba(2, 6, 15, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.surface-card,
+.progress-card,
+.tt-summary-card,
+.provider-card,
+.modal-panel {
+  background: linear-gradient(180deg, rgba(14, 24, 41, 0.82) 0%, rgba(9, 16, 28, 0.9) 100%);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border-color: rgba(56, 189, 248, 0.16);
+  box-shadow:
+    0 14px 38px rgba(2, 6, 16, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.hero-card {
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-color: rgba(56, 189, 248, 0.22);
+  box-shadow:
+    0 20px 52px rgba(2, 8, 22, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.onboarding-card {
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+.nav-pill.is-active {
+  box-shadow:
+    0 0 18px rgba(0, 212, 245, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.btn-primary {
+  box-shadow:
+    0 6px 20px rgba(33, 150, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 26px rgba(0, 212, 245, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.surface-card,
+.progress-card,
+.tt-summary-card {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.provider-card:hover,
+.lecture-row:hover,
+.tt-lecture-row:hover,
+.lec-row:hover {
+  border-color: rgba(56, 189, 248, 0.34);
+  box-shadow: 0 10px 28px rgba(0, 12, 28, 0.42);
+}
+
+@keyframes studyosModalSpring {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes studyosDotPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes studyosHorizonPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.modal-panel {
+  animation: studyosModalSpring 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.tt-lecture-row,
+.lec-row,
+.subject-bar-row {
+  animation: studyosFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tt-lecture-row:nth-child(2),
+.lec-row:nth-child(2),
+.subject-bar-row:nth-child(2) {
+  animation-delay: 0.04s;
+}
+
+.tt-lecture-row:nth-child(3),
+.lec-row:nth-child(3),
+.subject-bar-row:nth-child(3) {
+  animation-delay: 0.08s;
+}
+
+.tt-lecture-row:nth-child(4),
+.lec-row:nth-child(4),
+.subject-bar-row:nth-child(4) {
+  animation-delay: 0.12s;
+}
+
+.tt-mode-badge-dot,
+.notif-dot {
+  animation: studyosDotPulse 2.4s ease-in-out infinite;
+}
+
+.hero-card::after {
+  animation: studyosHorizonPulse 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-panel,
+  .tt-lecture-row,
+  .lec-row,
+  .subject-bar-row,
+  .tt-mode-badge-dot,
+  .notif-dot,
+  .hero-card::after {
+    animation: none !important;
+  }
+
+  .surface-card,
+  .progress-card,
+  .tt-summary-card,
+  .btn-primary:hover {
+    transform: none !important;
     transition: none !important;
   }
 }
